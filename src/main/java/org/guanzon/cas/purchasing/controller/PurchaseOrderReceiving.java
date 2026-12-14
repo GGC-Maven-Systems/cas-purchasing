@@ -2501,11 +2501,11 @@ public class PurchaseOrderReceiving extends Transaction {
         poJSON.put("row", row);
         String lsBrand = (Detail(row).getBrandId() != null && !Detail(row).getBrandId().isEmpty()) ? Detail(row).getBrandId() : null;
         String lsIndustry = Master().getIndustryId().isEmpty() ? psIndustryId : Master().getIndustryId();
-        InvMaster object = new InvControllers(poGRider, logwrapr).InventoryMaster();
+        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();
         object.setRecordStatus(RecordStatus.ACTIVE);
         object.setCategory(Master().getCategoryCode());
         object.setIndustryID(lsIndustry);
-        object.setBranchCode(poGRider.getBranchCode());
+//        object.setBranchCode(poGRider.getBranchCode());
         if (Master().getSupplierId() == null || "".equals(Master().getSupplierId())) {
             poJSON.put("result", "error");
             poJSON.put("message", "Supplier is not set.");
@@ -2528,9 +2528,9 @@ public class PurchaseOrderReceiving extends Transaction {
 //            }
 
             Detail(row).setStockId(object.getModel().getStockId());
-            Detail(row).setUnitType(object.getModel().Inventory().getUnitType());
-            Detail(row).isSerialized(object.getModel().Inventory().isSerialized());
-            Detail(row).setUnitPrce(object.getModel().Inventory().getCost().doubleValue());
+            Detail(row).setUnitType(object.getModel().getUnitType());
+            Detail(row).isSerialized(object.getModel().isSerialized());
+            Detail(row).setUnitPrce(object.getModel().getCost().doubleValue());
         }
 
         System.out.println("StockID : " + Detail(row).Inventory().getStockId());
@@ -2554,11 +2554,11 @@ public class PurchaseOrderReceiving extends Transaction {
         poJSON.put("row", row);
         String lsBrand = (Detail(row).getBrandId() != null && !Detail(row).getBrandId().isEmpty()) ? Detail(row).getBrandId() : null;
         String lsIndustry = Master().getIndustryId().isEmpty() ? psIndustryId : Master().getIndustryId();
-        InvMaster object = new InvControllers(poGRider, logwrapr).InventoryMaster();
-        object.setRecordStatus(RecordStatus.ACTIVE);
+         Inventory object = new InvControllers(poGRider, logwrapr).Inventory();
+       object.setRecordStatus(RecordStatus.ACTIVE);
         object.setCategory(Master().getCategoryCode());
         object.setIndustryID(lsIndustry);
-        object.setBranchCode(poGRider.getBranchCode());
+//        object.setBranchCode(poGRider.getBranchCode());
 
         if (Master().getSupplierId() == null || "".equals(Master().getSupplierId())) {
             poJSON.put("result", "error");
@@ -2581,9 +2581,9 @@ public class PurchaseOrderReceiving extends Transaction {
 //            }
 
             Detail(row).setStockId(object.getModel().getStockId());
-            Detail(row).setUnitType(object.getModel().Inventory().getUnitType());
-            Detail(row).isSerialized(object.getModel().Inventory().isSerialized());
-            Detail(row).setUnitPrce(object.getModel().Inventory().getCost().doubleValue());
+            Detail(row).setUnitType(object.getModel().getUnitType());
+            Detail(row).isSerialized(object.getModel().isSerialized());
+            Detail(row).setUnitPrce(object.getModel().getCost().doubleValue());
         }
 
         System.out.println("StockID : " + Detail(row).Inventory().getStockId());
@@ -2620,11 +2620,11 @@ public class PurchaseOrderReceiving extends Transaction {
         }
 
         String lsIndustry = Master().getIndustryId().isEmpty() ? psIndustryId : Master().getIndustryId();
-        InvMaster object = new InvControllers(poGRider, logwrapr).InventoryMaster();
-        object.setRecordStatus(RecordStatus.ACTIVE);
+        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();
+      object.setRecordStatus(RecordStatus.ACTIVE);
         object.setCategory(Master().getCategoryCode());
         object.setIndustryID(lsIndustry);
-        object.setBranchCode(poGRider.getBranchCode());
+//        object.setBranchCode(poGRider.getBranchCode());
 
 //        poJSON = object.searchRecord(value, byCode); //TODO
         poJSON = object.searchRecord(value, byCode,
@@ -2659,11 +2659,12 @@ public class PurchaseOrderReceiving extends Transaction {
         poJSON.put("row", row);
         String lsBrand = (Detail(row).getBrandId() != null && !Detail(row).getBrandId().isEmpty()) ? Detail(row).getBrandId() : null;
         String lsIndustry = Master().getIndustryId().isEmpty() ? psIndustryId : Master().getIndustryId();
-        InvMaster object = new InvControllers(poGRider, logwrapr).InventoryMaster();
+        //Selection only in inventory for different PO Branch to PO Receiving Branch
+        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();
         object.setRecordStatus(RecordStatus.ACTIVE);
         object.setCategory(Master().getCategoryCode());
         object.setIndustryID(lsIndustry);
-        object.setBranchCode(poGRider.getBranchCode());
+//        object.setBranchCode(poGRider.getBranchCode());
 
         if (isWithSupplier) {
             if (Master().getSupplierId() == null || "".equals(Master().getSupplierId())) {
@@ -2702,15 +2703,15 @@ public class PurchaseOrderReceiving extends Transaction {
              * is "error", processing is terminated and response is returned
              * immediately
              */
-            poJSON = checkExistingDetailDuplicate(object.getModel().getStockId(), object.getModel().Inventory().getCost().doubleValue(), row);
+            poJSON = checkExistingDetailDuplicate(object.getModel().getStockId(), object.getModel().getCost().doubleValue(), row);
             if ("error".equals((String) poJSON.get("result"))) {
                 return poJSON;
             }
 
             Detail(row).setStockId(object.getModel().getStockId());
-            Detail(row).setUnitType(object.getModel().Inventory().getUnitType());
-            Detail(row).isSerialized(object.getModel().Inventory().isSerialized());
-            Detail(row).setUnitPrce(object.getModel().Inventory().getCost().doubleValue());
+            Detail(row).setUnitType(object.getModel().getUnitType());
+            Detail(row).isSerialized(object.getModel().isSerialized());
+            Detail(row).setUnitPrce(object.getModel().getCost().doubleValue());
             System.out.println("Stockid : " + Detail(row).getStockId());
         }
 
@@ -2726,11 +2727,11 @@ public class PurchaseOrderReceiving extends Transaction {
         poJSON.put("row", row);
         String lsBrand = (Detail(row).getBrandId() != null && !Detail(row).getBrandId().isEmpty()) ? Detail(row).getBrandId() : null;
         String lsIndustry = Master().getIndustryId().isEmpty() ? psIndustryId : Master().getIndustryId();
-        InvMaster object = new InvControllers(poGRider, logwrapr).InventoryMaster();
+        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();
         object.setRecordStatus(RecordStatus.ACTIVE);
         object.setCategory(Master().getCategoryCode());
         object.setIndustryID(lsIndustry);
-        object.setBranchCode(poGRider.getBranchCode());
+//        object.setBranchCode(poGRider.getBranchCode());
 
         if (isWithSupplier) {
             if (Master().getSupplierId() == null || "".equals(Master().getSupplierId())) {
@@ -2769,16 +2770,16 @@ public class PurchaseOrderReceiving extends Transaction {
              * immediately
              */
             if (psIndustryId.equals("09")) {
-                poJSON = checkExistingDetailDuplicate(object.getModel().getStockId(), object.getModel().Inventory().getCost().doubleValue(), row);
+                poJSON = checkExistingDetailDuplicate(object.getModel().getStockId(), object.getModel().getCost().doubleValue(), row);
                 if ("error".equals((String) poJSON.get("result"))) {
                     return poJSON;
                 }
             }
 
             Detail(row).setStockId(object.getModel().getStockId());
-            Detail(row).setUnitType(object.getModel().Inventory().getUnitType());
-            Detail(row).isSerialized(object.getModel().Inventory().isSerialized());
-            Detail(row).setUnitPrce(object.getModel().Inventory().getCost().doubleValue());
+            Detail(row).setUnitType(object.getModel().getUnitType());
+            Detail(row).isSerialized(object.getModel().isSerialized());
+            Detail(row).setUnitPrce(object.getModel().getCost().doubleValue());
         }
 
         System.out.println("StockID : " + Detail(row).Inventory().getStockId());
@@ -2793,11 +2794,11 @@ public class PurchaseOrderReceiving extends Transaction {
         poJSON = new JSONObject();
 
         String lsIndustry = Master().getIndustryId().isEmpty() ? psIndustryId : Master().getIndustryId();
-        InvMaster object = new InvControllers(poGRider, logwrapr).InventoryMaster();
+        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();
         object.setRecordStatus(RecordStatus.ACTIVE);
         object.setCategory(Master().getCategoryCode());
-        object.setIndustryID(lsIndustry);
-        object.setBranchCode(poGRider.getBranchCode());
+//        object.setIndustryID(lsIndustry);
+//        object.setBranchCode(poGRider.getBranchCode());
 
         if (Detail(row).getStockId() == null || "".equals(Detail(row).getStockId())) {
             poJSON.put("result", "error");
