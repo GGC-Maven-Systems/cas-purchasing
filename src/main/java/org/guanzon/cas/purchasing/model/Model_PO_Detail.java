@@ -434,7 +434,7 @@ public class Model_PO_Detail extends Model {
                     && poInventoryMaster.getStockId().equals(id)) {
                 return poInventoryMaster;
             } else {
-                poJSON = poInventoryMaster.openRecord(id);
+                poJSON = poInventoryMaster.openRecord(id, poGRider.getIndustry(), poGRider.getBranchCode());
 
                 if ("success".equals((String) poJSON.get("result"))) {
                     return poInventoryMaster;
